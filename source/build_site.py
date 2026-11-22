@@ -5,6 +5,10 @@ OUT = os.path.abspath(os.path.join(HERE, ".."))
 shutil.rmtree(OUT + "/papers", ignore_errors=True); os.makedirs(OUT + "/papers")
 pilot = json.load(open(os.path.join(HERE,"paper_summaries.json")))
 entries = json.load(open(os.path.join(HERE,"publications.json")))
+CV = json.load(open(os.path.join(HERE,"cv.json")))
+PREVIEW = os.environ.get("PREVIEW") == "1"   # PREVIEW=1 also shows unconfirmed CV items, highlighted
+def shown(items): return [i for i in items if i.get("confirmed") or PREVIEW]
+HAS_PHOTO = os.path.exists(os.path.join(OUT, CV["photo"]))
 by_doi = {p["doi"].lower(): p for p in pilot if p.get("doi")}
 NT = lambda t: re.sub(r"[^a-z0-9]", "", t.lower())
 by_title = {NT(p.get("title_apa", p["title"])): p for p in pilot if not p.get("doi")}
@@ -44,6 +48,8 @@ PERSON = {
                "https://www.linkedin.com/in/sara-r-jaeger-57a3554/"],
     "award": "Listed among the world's top 2% scientists, Stanford University–Elsevier science-wide author database of standardised citation indicators, 2020–2026",
 }
+if HAS_PHOTO: PERSON["image"] = BASE + "/" + CV["photo"]
+PERSON["email"] = "mailto:" + CV["email"]
 ORCID = "https://orcid.org/0000-0002-4960-5233"
 SCHOLAR = "https://scholar.google.com/citations?user=ZHHspIgAAAAJ"
 TOP2 = "https://doi.org/10.17632/btchxktzyw.9"
@@ -75,6 +81,16 @@ details{border-bottom:1px solid var(--line);padding:6px 0}summary{cursor:pointer
 .oa{display:inline-block;font:600 12px/1.6 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;border-radius:4px;padding:0 7px;margin-left:6px;vertical-align:1px;white-space:nowrap}.oa-oa{background:#e3f3e6;color:#1d6b32}.oa-green{background:#eef1e0;color:#5a6420}
 .note{color:var(--muted);font-size:14px}
 footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;padding:18px 0 30px}
+.intro{display:flex;gap:28px;align-items:flex-start}.intro .txt{flex:1;min-width:0}
+.portrait{width:190px;height:230px;object-fit:cover;border-radius:6px;flex:none;border:1px solid var(--line);background:#eef2f6}
+.portrait-ph{display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);font:14px/1.4 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;padding:12px}
+@media(max-width:620px){.intro{flex-direction:column-reverse;gap:14px}.portrait{width:150px;height:180px}}
+.cv{list-style:none;padding:0;margin:0}.cv li{display:grid;grid-template-columns:110px 1fr;gap:4px 18px;padding:9px 0;border-bottom:1px solid var(--line)}
+.cv .when{font:15px/1.6 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:var(--muted)}.cv .where{display:block;color:var(--muted);font-size:15px}
+@media(max-width:520px){.cv li{grid-template-columns:1fr}}
+.stats{display:flex;flex-wrap:wrap;gap:12px;padding:0;list-style:none;font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
+.stats li{background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 16px;font-size:14px;color:var(--muted)}.stats b{display:block;font-size:24px;color:var(--ink)}
+.tbc{background:#fff6d6;outline:1px dashed #d9b43a}
 """
 
 def page(title, desc, path, body, jsonld, extra_head=""):
@@ -92,7 +108,7 @@ def page(title, desc, path, body, jsonld, extra_head=""):
 </head>
 <body>
 <header class="site"><div class="in"><a class="brand" href="{'../' if path.startswith('/papers/') else ''}index.html">Sara R. Jaeger</a>
-<nav><a href="{'../' if path.startswith('/papers/') else ''}index.html">About</a><a href="{'../' if path.startswith('/papers/') else ''}publications.html">Publications</a></nav></div></header>
+<nav><a href="{'../' if path.startswith('/papers/') else ''}index.html">About</a><a href="{'../' if path.startswith('/papers/') else ''}cv.html">CV</a><a href="{'../' if path.startswith('/papers/') else ''}publications.html">Publications</a></nav></div></header>
 <main>
 {body}
 </main>
@@ -208,9 +224,16 @@ def title_of(t):
     m=re.search(r"\(\d{4}[a-z]?\)\.\s*(.+)",t); return m.group(1) if m else t
 def auth_year(t):
     m=re.search(r"^(.*?\(\d{4}[a-z]?\))",t); return m.group(1) if m else ""
+def tbc(i): return "" if i.get("confirmed") else ' class="tbc" title="Draft – not yet confirmed"'
+BIO = "\n".join(f"<p{tbc(b)}>{E(b['text'])}</p>" for b in shown(CV["bio"]))
+if not any(b["confirmed"] for b in CV["bio"][1:]) and not PREVIEW:
+    BIO += "\n<p>Before joining Aarhus University in 2024, she worked for many years at The New Zealand Institute for Plant and Food Research.</p>"
+PHOTO = (f'<img class="portrait" src="{E(CV["photo"])}" alt="{E(CV["photo_alt"])}">' if HAS_PHOTO else
+         '<div class="portrait portrait-ph">Photo to come</div>' if PREVIEW else "")
 home = [f"""<h1>Sara R. Jaeger</h1>
 <p class="meta">Professor of Food Consumer Science · Department of Food Science, Aarhus University, Denmark</p>
-<p>Sara R. Jaeger is a sensory and consumer scientist whose research develops and tests methods for understanding how people perceive, choose and experience food. Her work spans check-all-that-apply (CATA) and rate-all-that-apply (RATA) questions, emotion measurement with words and emoji, situational appropriateness, best-worst scaling, food neophobia, and consumer responses to plant-based and sustainably produced foods. Before joining Aarhus University in 2024, she worked for many years at The New Zealand Institute for Plant and Food Research.</p>
+<div class="intro"><div class="txt">{BIO}
+<p class="profiles"><a href="cv.html"><b>CV</b></a> · Contact: <a href="mailto:{E(CV['email'])}">{E(CV['email'])}</a></p></div>{PHOTO}</div>
 <p class="profiles"><b>Researcher identifiers and profiles:</b> <a href="{ORCID}">ORCID 0000-0002-4960-5233</a> · <a href="https://www.scopus.com/authid/detail.uri?authorId=7005928897">Scopus Author ID 7005928897</a> · <a href="https://www.sciencedirect.com/author/7005928897/sara-r-jaeger">Elsevier ScienceDirect author page</a> · <a href="{SCHOLAR}">Google Scholar</a> · <a href="https://pure.au.dk/portal/en/persons/sara.jaeger@food.au.dk/">Aarhus University (Pure)</a> · <a href="https://www.researchgate.net/profile/Sara-Jaeger">ResearchGate</a> · <a href="https://www.linkedin.com/in/sara-r-jaeger-57a3554/">LinkedIn</a></p>
 <p class="honour">Listed among the <a href="{TOP2}">world's top 2% scientists</a> in the Stanford University–Elsevier science-wide author database of standardised citation indicators, in every edition from the first in 2020 to the 2026 update.</p>
 <p><a href="publications.html"><b>Full list of publications, listed by year</b></a> (journal articles, books and book chapters, with DOI links). Below, the same publications are grouped by topic. Papers marked <b>Summary</b> have their own page with a short AI-assisted summary and keywords. <span class="oa oa-oa">Open access</span> means free to read on the publisher's website; <span class="oa oa-green">Free copy available</span> means a free version exists elsewhere, for example in a university repository.</p>"""]
@@ -233,8 +256,31 @@ open(OUT + "/index.html", "w").write(page("Sara R. Jaeger – Sensory and consum
     "Research by Sara R. Jaeger, Professor of Food Consumer Science at Aarhus University: consumer research methods (CATA, RATA, emoji, emotions), food neophobia, plant-based and sustainable foods.",
     "/", "\n".join(home), ld_home))
 
+# ---- CV
+n_j = sum(1 for e in entries if re.fullmatch(r"\d{4}(-\d{4})?", e["sec"]))
+n_c = sum(1 for e in entries if e["sec"].startswith("Book chapters")); n_b = sum(1 for e in entries if e["sec"] == "Books")
+years = [int(m) for e in entries for m in re.findall(r"\((\d{4})[a-z]?\)", e["text"])[:1]]
+cv = [f"""<h1>Curriculum vitae</h1>
+<p class="meta">Sara R. Jaeger · Professor of Food Consumer Science · Department of Food Science, Aarhus University, Denmark · <a href="mailto:{E(CV['email'])}">{E(CV['email'])}</a></p>"""]
+for sec in CV["sections"]:
+    items = shown(sec["items"])
+    if not items: continue
+    cv.append(f"<h2>{E(sec['title'])}</h2><ul class='cv'>")
+    for i in items:
+        what = f"<a href='{E(i['link'])}'>{E(i['what'])}</a>" if i.get("link") else E(i["what"])
+        where = f"<span class='where'>{E(i['where'])}</span>" if i.get("where") else ""
+        cv.append(f"<li{tbc(i)}><span class='when'>{E(i['when'])}</span><span>{what}{where}</span></li>")
+    cv.append("</ul>")
+cv.append(f"""<h2>Publications at a glance</h2>
+<ul class="stats"><li><b>{n_j}</b>journal articles</li><li><b>{n_c}</b>book chapters and refereed proceedings</li><li><b>{n_b}</b>edited book</li><li><b>{min(years)}–{max(years)}</b>years published</li></ul>
+<p><a href="publications.html">Full publication list</a> · <a href="{ORCID}">ORCID</a> · <a href="{SCHOLAR}">Google Scholar</a> · <a href="https://www.scopus.com/authid/detail.uri?authorId=7005928897">Scopus</a></p>""")
+ld_cv = {"@context": "https://schema.org", "@type": "ProfilePage", "url": BASE + "/cv.html", "mainEntity": PERSON}
+open(OUT + "/cv.html", "w").write(page("CV – Sara R. Jaeger",
+    "Curriculum vitae of Sara R. Jaeger, Professor of Food Consumer Science at Aarhus University: positions, education, editorial work and recognition.",
+    "/cv.html", "\n".join(cv), ld_cv))
+
 open(OUT + "/style.css", "w").write(CSS)
-urls = ["/", "/publications.html"] + [f"/papers/{p['slug']}.html" for p in pilot]
+urls = ["/", "/cv.html", "/publications.html"] + [f"/papers/{p['slug']}.html" for p in pilot]
 open(OUT + "/sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     "".join(f"  <url><loc>{BASE}{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in urls) + "</urlset>\n")
 open(OUT + "/robots.txt", "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")

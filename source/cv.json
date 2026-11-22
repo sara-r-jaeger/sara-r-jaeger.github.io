@@ -1,0 +1,37 @@
+{
+  "_note": "Background and CV shown on the About and CV pages. Items with \"confirmed\": false are drafts from public sources and are NOT published until set to true (preview them with PREVIEW=1 python3 source/build_site.py). Text in [square brackets] is a gap to fill in.",
+  "photo": "img/sara-r-jaeger.jpg",
+  "photo_alt": "Portrait of Sara R. Jaeger",
+  "email": "sara.jaeger@food.au.dk",
+  "bio": [
+    {"confirmed": true, "text": "Sara R. Jaeger is a sensory and consumer scientist whose research develops and tests methods for understanding how people perceive, choose and experience food. Her work spans check-all-that-apply (CATA) and rate-all-that-apply (RATA) questions, emotion measurement with words and emoji, situational appropriateness, best-worst scaling, food neophobia, and consumer responses to plant-based and sustainably produced foods."},
+    {"confirmed": false, "text": "Born and raised in Denmark, Sara trained in Denmark and the United Kingdom. She studied chemical engineering with a specialisation in biotechnology, then wrote her master's thesis at the University of Strathclyde in Glasgow on consumer testing of beer. After some years in industry she completed a PhD at [university] in the UK, and she also holds a degree in agricultural and marketing economics from the University of Reading."},
+    {"confirmed": false, "text": "After lecturing in the UK and at the University of Auckland Business School, she spent most of her career at The New Zealand Institute for Plant and Food Research in Auckland, where she was Principal Scientist and led a team in sensory and consumer science, working with research partners and food and beverage companies in many countries. In January 2024 she returned to Denmark as Professor of Food Consumer Science at Aarhus University."},
+    {"confirmed": false, "text": "Much of her work is methodological. She was among the early users of perceptual mapping, conjoint analysis and experimental auctions for measuring willingness to pay in food research, and has done much to establish CATA questions and emotion measurement as standard tools in the field. She has served as an editor of Food Quality and Preference and co-chaired the 9th Pangborn Sensory Science Symposium."}
+  ],
+  "sections": [
+    {"title": "Current position", "items": [
+      {"confirmed": true, "when": "2024–", "what": "Professor of Food Consumer Science", "where": "Department of Food Science, Aarhus University, Denmark"}
+    ]},
+    {"title": "Previous positions", "items": [
+      {"confirmed": false, "when": "[years]", "what": "Principal Scientist and Team Leader, Sensory and Consumer Science", "where": "The New Zealand Institute for Plant and Food Research, Auckland, New Zealand"},
+      {"confirmed": false, "when": "[years]", "what": "Adjunct Associate Professor", "where": "Department of Food Science, University of Copenhagen, Denmark"},
+      {"confirmed": false, "when": "[years]", "what": "Lecturer", "where": "University of Auckland Business School, New Zealand"},
+      {"confirmed": false, "when": "[years]", "what": "Lecturer", "where": "[university], United Kingdom"},
+      {"confirmed": false, "when": "[years]", "what": "[role]", "where": "[company], food and beverage industry"}
+    ]},
+    {"title": "Education", "items": [
+      {"confirmed": false, "when": "[year]", "what": "PhD, [subject]", "where": "[university], United Kingdom"},
+      {"confirmed": false, "when": "[year]", "what": "[degree] in agricultural and marketing economics", "where": "University of Reading, United Kingdom"},
+      {"confirmed": false, "when": "[early 1990s]", "what": "MSc, [subject]; thesis on consumer testing of beer", "where": "University of Strathclyde, Glasgow, United Kingdom"},
+      {"confirmed": false, "when": "[year]", "what": "[degree] in chemical engineering (biotechnology)", "where": "[institution], Denmark"}
+    ]},
+    {"title": "Editorial work and professional service", "items": [
+      {"confirmed": false, "when": "[years]", "what": "Editor", "where": "Food Quality and Preference (Elsevier)"},
+      {"confirmed": false, "when": "2011", "what": "Co-chair, 9th Pangborn Sensory Science Symposium", "where": "Toronto, Canada"}
+    ]},
+    {"title": "Recognition", "items": [
+      {"confirmed": true, "when": "2020–2026", "what": "Listed among the world's top 2% scientists in every edition of the Stanford University–Elsevier science-wide author database of standardised citation indicators", "where": "", "link": "https://doi.org/10.17632/btchxktzyw.9"}
+    ]}
+  ]
+}
