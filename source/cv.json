@@ -1,37 +1,79 @@
 {
-  "_note": "Background and CV shown on the About and CV pages. Items with \"confirmed\": false are drafts from public sources and are NOT published until set to true (preview them with PREVIEW=1 python3 source/build_site.py). Text in [square brackets] is a gap to fill in.",
+  "_note": "Background and CV shown on the About and CV pages, taken from Sara's extended CV (August 2024). Items with \"confirmed\": false are not published (preview them with PREVIEW=1 python3 source/build_site.py).",
   "photo": "img/sara-r-jaeger.jpg",
   "photo_alt": "Portrait of Sara R. Jaeger",
   "email": "sara.jaeger@food.au.dk",
   "bio": [
-    {"confirmed": true, "text": "Sara R. Jaeger is a sensory and consumer scientist whose research develops and tests methods for understanding how people perceive, choose and experience food. Her work spans check-all-that-apply (CATA) and rate-all-that-apply (RATA) questions, emotion measurement with words and emoji, situational appropriateness, best-worst scaling, food neophobia, and consumer responses to plant-based and sustainably produced foods."},
-    {"confirmed": false, "text": "Born and raised in Denmark, Sara trained in Denmark and the United Kingdom. She studied chemical engineering with a specialisation in biotechnology, then wrote her master's thesis at the University of Strathclyde in Glasgow on consumer testing of beer. After some years in industry she completed a PhD at [university] in the UK, and she also holds a degree in agricultural and marketing economics from the University of Reading."},
-    {"confirmed": false, "text": "After lecturing in the UK and at the University of Auckland Business School, she spent most of her career at The New Zealand Institute for Plant and Food Research in Auckland, where she was Principal Scientist and led a team in sensory and consumer science, working with research partners and food and beverage companies in many countries. In January 2024 she returned to Denmark as Professor of Food Consumer Science at Aarhus University."},
-    {"confirmed": false, "text": "Much of her work is methodological. She was among the early users of perceptual mapping, conjoint analysis and experimental auctions for measuring willingness to pay in food research, and has done much to establish CATA questions and emotion measurement as standard tools in the field. She has served as an editor of Food Quality and Preference and co-chaired the 9th Pangborn Sensory Science Symposium."}
+    {"confirmed": true, "text": "Sara R. Jaeger is a sensory and consumer scientist. The central thread of her research is the development, adaptation and testing of methods for understanding how people perceive, choose and experience food. She draws on economics, marketing and psychology as well as sensory science, and aims for methods that are intuitive, rigorous and usable in many countries and cultures, so that they serve both academic research and product development in the food industry."},
+    {"confirmed": true, "text": "Her early work brought preference mapping to fruit such as apples, pears and kiwifruit, and introduced conjoint analysis, means-end chains, repertory grids and experimental auctions to sensory and consumer research. She went on to study how situations and contexts shape food choice, to introduce best-worst scaling to the field, and to lead interdisciplinary research linking genetic differences in odour perception to food preferences. With Gastón Ares she developed and characterised check-all-that-apply (CATA) questions, now one of the most widely used question formats in product-focused consumer research. Her work on food-related emotions produced a valence × arousal emotion questionnaire and established emoji as a tool for measuring product-elicited emotions across cultures."},
+    {"confirmed": true, "text": "Her current research centres on consumers and the transition to sustainable food systems: plant-based foods and alternative proteins, vertical farming and other novel food technologies, food waste, and the role of food neophobia, personality and values in openness to new foods. She has developed text highlighting as a new method for studying attitudes to unfamiliar foods and technologies, and works on the quality of online and text data in consumer research."},
+    {"confirmed": true, "text": "Born and raised in Denmark, Sara discovered sensory science during an MSc at the University of Strathclyde in Glasgow, then took an MSc in engineering at the Technical University of Denmark and a PhD in food marketing and economics at the University of Reading. From 2006 to 2023 she was Principal Scientist and Team Leader for Sensory and Consumer Science at The New Zealand Institute for Plant and Food Research, where her team's research helped New Zealand's kiwifruit and apple industries set consumer-based quality standards. She has been Editor-in-Chief of Food Quality and Preference since 2013, and joined Aarhus University as Professor of Food Consumer Science in 2024."}
   ],
   "sections": [
     {"title": "Current position", "items": [
       {"confirmed": true, "when": "2024–", "what": "Professor of Food Consumer Science", "where": "Department of Food Science, Aarhus University, Denmark"}
     ]},
-    {"title": "Previous positions", "items": [
-      {"confirmed": false, "when": "[years]", "what": "Principal Scientist and Team Leader, Sensory and Consumer Science", "where": "The New Zealand Institute for Plant and Food Research, Auckland, New Zealand"},
-      {"confirmed": false, "when": "[years]", "what": "Adjunct Associate Professor", "where": "Department of Food Science, University of Copenhagen, Denmark"},
-      {"confirmed": false, "when": "[years]", "what": "Lecturer", "where": "University of Auckland Business School, New Zealand"},
-      {"confirmed": false, "when": "[years]", "what": "Lecturer", "where": "[university], United Kingdom"},
-      {"confirmed": false, "when": "[years]", "what": "[role]", "where": "[company], food and beverage industry"}
+    {"title": "Previous appointments", "items": [
+      {"confirmed": true, "when": "2006–2023", "what": "Principal Scientist and Team Leader, Sensory and Consumer Science", "where": "The New Zealand Institute for Plant and Food Research, New Zealand"},
+      {"confirmed": true, "when": "2003–2006", "what": "Lecturer, then Senior Lecturer", "where": "Department of Marketing, The University of Auckland, New Zealand"},
+      {"confirmed": true, "when": "2002–2003", "what": "Research Scientist, Sensory and Consumer Science", "where": "The Horticulture and Food Research Institute of New Zealand"},
+      {"confirmed": true, "when": "2001–2002", "what": "Lecturer", "where": "Department of Agri-food Economics and Marketing, The University of Reading, United Kingdom"},
+      {"confirmed": true, "when": "1999–2000", "what": "Research Scientist, Sensory and Consumer Science", "where": "The Horticulture and Food Research Institute of New Zealand"},
+      {"confirmed": true, "when": "1995–1996", "what": "Research Scientist, Sensory Science", "where": "Bioteknologisk Institut, Denmark"}
     ]},
-    {"title": "Education", "items": [
-      {"confirmed": false, "when": "[year]", "what": "PhD, [subject]", "where": "[university], United Kingdom"},
-      {"confirmed": false, "when": "[year]", "what": "[degree] in agricultural and marketing economics", "where": "University of Reading, United Kingdom"},
-      {"confirmed": false, "when": "[early 1990s]", "what": "MSc, [subject]; thesis on consumer testing of beer", "where": "University of Strathclyde, Glasgow, United Kingdom"},
-      {"confirmed": false, "when": "[year]", "what": "[degree] in chemical engineering (biotechnology)", "where": "[institution], Denmark"}
+    {"title": "Honorary and advisory appointments", "items": [
+      {"confirmed": true, "when": "2022", "what": "Scientific advisor on research methods for sensory and consumer science", "where": "Nestlé, Switzerland"},
+      {"confirmed": true, "when": "2021", "what": "Member, College of Assessors (national scientific reviewer)", "where": "New Zealand Ministry of Business, Innovation and Employment"},
+      {"confirmed": true, "when": "2011–2014", "what": "Scientific advisor on sensory and behaviour research", "where": "Danone, France"},
+      {"confirmed": true, "when": "2007–2009", "what": "Visiting Research Fellow (honorary)", "where": "Department of Food Science, University of Copenhagen, Denmark"},
+      {"confirmed": true, "when": "2006–2008", "what": "Visiting Research Fellow (honorary)", "where": "Department of Marketing, The University of Auckland, New Zealand"},
+      {"confirmed": true, "when": "2002–2005", "what": "Visiting Research Fellow (honorary)", "where": "Department of Agri-food Economics and Marketing, The University of Reading, United Kingdom"},
+      {"confirmed": true, "when": "2001", "what": "Visiting Researcher", "where": "US Army Natick Research Center, Massachusetts, USA"}
     ]},
-    {"title": "Editorial work and professional service", "items": [
-      {"confirmed": false, "when": "[years]", "what": "Editor", "where": "Food Quality and Preference (Elsevier)"},
-      {"confirmed": false, "when": "2011", "what": "Co-chair, 9th Pangborn Sensory Science Symposium", "where": "Toronto, Canada"}
+    {"title": "Academic qualifications", "items": [
+      {"confirmed": true, "when": "2003", "what": "Certificate in Further Professional Studies in Higher Education", "where": "University of Reading, United Kingdom"},
+      {"confirmed": true, "when": "2002", "what": "Advanced Certificate in Marketing", "where": "Chartered Institute of Marketing, United Kingdom"},
+      {"confirmed": true, "when": "2000", "what": "PhD, Food Marketing and Economics", "where": "University of Reading, United Kingdom"},
+      {"confirmed": true, "when": "1994", "what": "MSc, Engineering", "where": "Technical University of Denmark"},
+      {"confirmed": true, "when": "1993", "what": "MSc, Food Biotechnology", "where": "University of Strathclyde, United Kingdom"}
     ]},
-    {"title": "Recognition", "items": [
-      {"confirmed": true, "when": "2020–2026", "what": "Listed among the world's top 2% scientists in every edition of the Stanford University–Elsevier science-wide author database of standardised citation indicators", "where": "", "link": "https://doi.org/10.17632/btchxktzyw.9"}
+    {"title": "Editorial roles and professional service", "items": [
+      {"confirmed": true, "when": "2013–", "what": "Editor-in-Chief", "where": "Food Quality and Preference"},
+      {"confirmed": true, "when": "2023–", "what": "Associate Editor", "where": "Measurement: Food"},
+      {"confirmed": true, "when": "2023–", "what": "Section Editor (Methodology)", "where": "Food and Consumer Behavior: A Comprehensive Reference"},
+      {"confirmed": true, "when": "Current", "what": "Editorial board member", "where": "Foods; Gastronomy"},
+      {"confirmed": true, "when": "Previous", "what": "Editorial board member", "where": "Food Quality and Preference; International Journal of Food Design"},
+      {"confirmed": true, "when": "2019–", "what": "Director", "where": "Pangborn Sensory Science Trust"},
+      {"confirmed": true, "when": "2016–2019", "what": "Member, Pangborn Executive Committee", "where": "Pangborn Sensory Science Symposium"},
+      {"confirmed": true, "when": "2011–2016", "what": "Chair, Pangborn Executive Committee", "where": "Pangborn Sensory Science Symposium"},
+      {"confirmed": true, "when": "2011", "what": "Conference Chair", "where": "9th Pangborn Sensory Science Symposium"}
+    ]},
+    {"title": "Honours and awards", "items": [
+      {"confirmed": true, "when": "2020–2026", "what": "Listed among the world's top 2% scientists in every edition of the Stanford University–Elsevier science-wide author database of standardised citation indicators", "where": "", "link": "https://doi.org/10.17632/btchxktzyw.9"},
+      {"confirmed": true, "when": "2022", "what": "Shortlisted for the Nils Foss Excellence Prize", "where": "Awarded to a globally respected scientist for world-class innovative research in the agri-food domain"},
+      {"confirmed": true, "when": "2022", "what": "Chairman's Award for outstanding scientific contribution (CATA questions)", "where": "The New Zealand Institute for Plant and Food Research"},
+      {"confirmed": true, "when": "2022", "what": "Top-cited paper certificate for “Emoji in open-ended questions: A novel use in product research with consumers”", "where": "Journal of Sensory Studies"},
+      {"confirmed": true, "when": "2016", "what": "Shortlisted for the Nils Foss Excellence Prize", "where": ""},
+      {"confirmed": true, "when": "2016", "what": "Author of a top-5 cited paper (2013–2015 data)", "where": "Food Quality and Preference"},
+      {"confirmed": true, "when": "2015", "what": "Named one of the top 100 people whose work, ingenuity and creativity drive New Zealand's food technology industry", "where": ""},
+      {"confirmed": true, "when": "2014", "what": "Chairman's Award for outstanding scientific contribution (genetic basis of human sensory perception)", "where": "The New Zealand Institute for Plant and Food Research"},
+      {"confirmed": true, "when": "2011", "what": "Top reviewer", "where": "Appetite"},
+      {"confirmed": true, "when": "2007", "what": "Top reviewer", "where": "Food Quality and Preference"},
+      {"confirmed": true, "when": "2006", "what": "Research output evaluated as “world class” in New Zealand's Performance-Based Research Fund evaluation", "where": "The University of Auckland"},
+      {"confirmed": true, "when": "2004", "what": "Vice-Chancellor's Early Career Research Excellence Award", "where": "The University of Auckland"}
+    ]},
+    {"title": "Invited keynote presentations", "items": [
+      {"confirmed": true, "when": "2024", "what": "“Sensory and consumer science: past, present, and future”", "where": "BrainLink X-Lab conference, South Korea"},
+      {"confirmed": true, "when": "2022", "what": "“Looking ahead: Likely and unlikely changes in sensory-consumer science”", "where": "2nd SenseLatam conference (virtual)"},
+      {"confirmed": true, "when": "2022", "what": "“Consumers and sustainable foods”", "where": "World Conference on Agriculture, Aquaculture and Food Science, Thailand"},
+      {"confirmed": true, "when": "2022", "what": "“People and sustainable foods: acceptability, perceptions and attitudes as drivers of, and barriers to consumption”", "where": "Conference on Gastronomy at the crossroad of ecological transition and social justice, Italy"},
+      {"confirmed": true, "when": "2022", "what": "“The transition to plant-based foods and beverages: Consumer insights based on empirical research”", "where": "16th Australian and New Zealand Sensory and Consumer Science Symposium"},
+      {"confirmed": true, "when": "2014", "what": "“Sensory and consumer science anno 2014: what's next?”", "where": "6th EuroSense Conference, Denmark"},
+      {"confirmed": true, "when": "2014", "what": "“Sensory & non-sensory factors of product experience: A consumer-centric perspective”", "where": "29th International Horticultural Congress, Australia"},
+      {"confirmed": true, "when": "2013", "what": "“Sensory product characterisation by consumers: it's easy and better than you think”", "where": "Annual meeting of the Korean Society of Food Science and Technology, South Korea"},
+      {"confirmed": true, "when": "2013", "what": "“What is consumer research?”", "where": "10th Pangborn Sensory Science Symposium, Brazil"},
+      {"confirmed": true, "when": "2005", "what": "Invited challenger in the keynote debate between Meiselman and Schutz", "where": "6th Pangborn Sensory Science Symposium, United Kingdom"},
+      {"confirmed": true, "when": "2005", "what": "“Non-sensory factors in the appreciation of food products”", "where": "1st EuroSense Conference, Italy"}
     ]}
   ]
 }
