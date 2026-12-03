@@ -8404,5 +8404,38 @@
   "doctype": "Article",
   "reviewed": false,
   "review_batch": 7
+ },
+ {
+  "slug": "presentation-order-effects-consumer-segmentation-2027",
+  "title": "Sample presentation order effects in hedonic tests can influence consumer segmentation outcomes",
+  "authors": [
+   "Sara R. Jaeger",
+   "Ian N. Wakeling",
+   "J. Benedict Lawlor",
+   "Nicolas Antille",
+   "Anne Hasted"
+  ],
+  "authors_apa": "Jaeger, S. R., Wakeling, I. N., Lawlor, J. B., Antille, N., & Hasted, A.",
+  "year": "2027",
+  "date": "2027",
+  "journal": "Food Quality and Preference",
+  "volume": "",
+  "issue": "",
+  "pages": "106203",
+  "doi": "10.1016/j.foodqual.2026.106203",
+  "keywords": [
+   "hedonic testing",
+   "sample presentation order",
+   "order effects",
+   "consumer segmentation",
+   "k-means clustering",
+   "research methods"
+  ],
+  "summary": "The order in which consumers taste products can nudge their liking scores, and this paper asks whether such order effects also distort how consumers are grouped into preference segments. Re-analysing 70 consumer tests, the authors found significant order effects in about three-quarters of them. Correcting for order before k-means clustering moved many consumers to a different segment, reassigning a fifth or more of participants in roughly one study in seven, and occasionally changed which products a segment preferred; how large the impact would be could not be predicted from study features. The paper recommends adjusting liking data for order effects before segmentation and sets out how to do this.",
+  "oa": "oa",
+  "title_apa": "Sample presentation order effects in hedonic tests can influence consumer segmentation outcomes",
+  "doctype": "Article",
+  "reviewed": false,
+  "review_batch": 8
  }
 ]
